@@ -834,6 +834,33 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fabricated-and-assembled-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fabricated and Assembled PCB
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pcb-soldering-and-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      PCB Soldering and Assembly
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pcb-power-up-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      PCB Power-Up and Testing
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pcb-design-files" class="md-nav__link">
     <span class="md-ellipsis">
       PCB Design Files
@@ -923,16 +950,28 @@
 </table>
 <h2 id="front-pcb-layout">Front PCB Layout</h2>
 <p>The front copper layer (F.Cu) contains routed electrical connections, component pads, and a copper ground plane.</p>
-<p><img src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/PCB_F.png" alt="Front PCB Layout" width="100%"></p>
+<p><img alt="Front PCB Layout" src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/PCB_F.png" /></p>
 <p><strong>Figure 1:</strong> Front copper layer of the individual subsystem PCB.</p>
 <h2 id="back-pcb-layout">Back PCB Layout</h2>
 <p>The back copper layer (B.Cu) contains additional electrical connections and a ground plane. Both copper layers are used to complete the circuit routing while maintaining required clearances.</p>
-<p><img src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/PCB_B.png" alt="Back PCB Layout" width="100%"></p>
+<p><img alt="Back PCB Layout" src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/PCB_B.png" /></p>
 <p><strong>Figure 2:</strong> Back copper layer of the individual subsystem PCB.</p>
 <h2 id="complete-pcb-layout">Complete PCB Layout</h2>
 <p>The following image shows the completed PCB design in KiCad, including component placement, routed connections, copper layers, and ground planes.</p>
-<p><img src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/Total.png" alt="Complete PCB Layout" width="100%"></p>
+<p><img alt="Complete PCB Layout" src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/Total.png" /></p>
 <p><strong>Figure 3:</strong> Complete PCB layout showing the individual subsystem design.</p>
+<h2 id="fabricated-and-assembled-pcb">Fabricated and Assembled PCB</h2>
+<p>Following fabrication, the electronic components were mounted and soldered onto the physical PCB. The completed assembly includes the PIC18F57Q43 Curiosity Nano microcontroller, MCP6004 operational amplifier, voltage regulator, photoresistor, push buttons, status LED, fuse holder, and supporting passive components.</p>
+<p><img alt="Fabricated and Assembled PCB" src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/PCB_Front_Complete.jpg" /></p>
+<p><strong>Figure 4:</strong> Front view of the fabricated and fully assembled individual subsystem PCB.</p>
+<h2 id="pcb-soldering-and-assembly">PCB Soldering and Assembly</h2>
+<p>The back side of the PCB shows the soldered through-hole components, microcontroller header connections, and manufactured copper traces. The components were manually soldered to establish electrical connections between the components and their corresponding PCB pads.</p>
+<p><img alt="PCB Soldering and Assembly" src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/PCB_Solder.jpg" /></p>
+<p><strong>Figure 5:</strong> Back view of the assembled PCB showing the solder joints and copper routing.</p>
+<h2 id="pcb-power-up-and-testing">PCB Power-Up and Testing</h2>
+<p>After completing the assembly, the PCB was connected to an external 9V DC power supply for initial hardware testing. The illuminated red status LED demonstrates that power is reaching the LED circuitry. This initial power-up represents an important step in verifying the physical implementation of the subsystem.</p>
+<p><img alt="Powered PCB" src="https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/PCB_Working.jpg" /></p>
+<p><strong>Figure 6:</strong> Assembled PCB during initial power-up testing with the red status LED illuminated.</p>
 <h2 id="pcb-design-files">PCB Design Files</h2>
 <p>The following files contain the completed PCB layout and KiCad design project.</p>
 <ul>
