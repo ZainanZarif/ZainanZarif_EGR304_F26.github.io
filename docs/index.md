@@ -43,4 +43,9 @@ For more information about my individual work, you can explore the following sec
 
 - **[Power Budget](https://zainanzarif.github.io/ZainanZarif_EGR304_F26.github.io/05-Power-Budget/Power-Budget/):** Outlines the estimated power requirements and consumption of my subsystem.
 
+- **[PCB Design](https://zainanzarif.github.io/ZainanZarif_EGR304_F26.github.io/PCB_Design/):** Presents the PCB layout, manufacturing process, component assembly, soldering, and final implementation of my individual subsystem.
+
+- **[Hardware V2.0](https://zainanzarif.github.io/ZainanZarif_EGR304_F26.github.io/Hardware_V2.0/):** Discusses proposed improvements to my original hardware design, including garment detection, electrical protection, subsystem connections, and PCB silkscreen labeling, based on my experience during manufacturing, assembly, and testing.
+
+
 To learn more about the overall project and our team's progress, visit the [Team 209 Project Website](https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/).
