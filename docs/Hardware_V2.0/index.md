@@ -1,15 +1,25 @@
 
----
-title: Hardware V2.0
----
-
 # Hardware V2.0
-
-## Introduction
 
 The first version of my individual subsystem for Team 209's Automated Laundry Folding Device was designed to provide garment presence detection, analog signal conditioning, user control, LED status indication, and communication between subsystems. The hardware was designed using KiCad, manufactured as a two-layer PCB, and manually assembled and soldered.
 
 Throughout the design, manufacturing, assembly, and testing processes, I identified several areas where the hardware could be improved. If I were to develop a second version of my hardware, I would focus on improving garment detection reliability, electrical protection, subsystem connections, and ease of assembly.
+
+The following images show the original electrical schematic and manufactured PCB of my individual subsystem. These serve as the reference for the proposed hardware improvements discussed in Hardware V2.0.
+
+### Original Electrical Schematic
+
+![Hardware V1.0 Electrical Schematic](pictures/Zarif_EGR304_Subsystem1.svg)
+
+**Figure 1:** Original electrical schematic.
+
+### Original Manufactured PCB
+
+![Hardware V1.0 Manufactured PCB](pictures/BeforeSolderF.jpg)
+
+**Figure 2:** Front view of the original manufactured PCB before component installation and soldering, providing a physical reference for the proposed improvements to component footprints, subsystem connectors, and silkscreen labeling.
+
+# Hardware Updates
 
 ## 1. Improved Garment Presence Detection
 
@@ -70,7 +80,7 @@ For Hardware V2.0, I would replace the existing header connections with dedicate
 
 Using an eight-pin ribbon cable would allow multiple electrical connections to be grouped into a single organized cable instead of utilizing several individual wires.
 
-The proposed connector arrangement would provide the following benefits:
+The proposed connector arrangement would provide benefits like:
 
 - More secure and reliable electrical connections.
 - Improved organization of subsystem wiring.
@@ -78,8 +88,6 @@ The proposed connector arrangement would provide the following benefits:
 - Easier assembly and disassembly of interconnected subsystems.
 - Reduced possibility of incorrect pin connections.
 - Improved accessibility during maintenance and troubleshooting.
-
-This modification would directly support Requirement 5.2 (Modular Components) and Requirement 5.4 (Component Accessibility).
 
 ## 5. Improved PCB Silkscreen and Component Identification
 
@@ -91,27 +99,7 @@ Although these reference designators are useful when working with the electrical
 
 Similarly, the UART transmission and reception pins are not explicitly identified on the physical PCB. During wiring and subsystem integration, I have to refer back to the schematic or microcontroller pin configuration to confirm which pins correspond to TX, RX, and GND.
 
-For Hardware V2.0, I would include additional descriptive silkscreen labels alongside the standard component reference designators.
-
-| **Component or Connection** | **Current Identification** | **Proposed Silkscreen Label** |
-| --- | --- | --- |
-| Power Input Connector | J2 | 9V DC INPUT |
-| Operational Amplifier | U1 | MCP6004 / OP-AMP |
-| Status LED | D1 | STATUS LED |
-| UART Transmission Pin | Pin Header | TX |
-| UART Reception Pin | Pin Header | RX |
-| Ground Connection | Pin Header | GND |
-| Regulated Power Connection | Pin Header | 5V |
-| Start Pushbutton | SW1 / SW2 | START |
-| Stop Pushbutton | SW1 / SW2 | STOP |
-| Fuse Holder | F1 | FUSE |
-| Garment Presence Sensor | Component Reference | GARMENT SENSOR |
-
-I would retain the original reference designators where sufficient space is available while adding descriptive labels to improve component identification.
-
-These improvements would allow users and team members to identify components, power connections, and communication pins directly from the PCB without repeatedly referring to the schematic.
-
-A more informative silkscreen would simplify assembly, reduce wiring errors, improve maintenance accessibility, and make the hardware more intuitive for individuals who were not directly involved in its original design.
+For Hardware V2.0, I would include descriptive silkscreen labels for major components with their respective actual names rather than short, coded labels. These improvements would allow users, team members to identify components, power connections, and communication pins directly from the PCB without repeatedly referring to the schematic. A more informative silkscreen would simplify assembly, reduce wiring errors, improve maintenance accessibility, and make the hardware more intuitive for individuals who were not directly involved in its original design.
 
 ## Summary of Proposed Hardware Improvements
 
