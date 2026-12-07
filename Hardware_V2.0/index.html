@@ -29,7 +29,7 @@
 
     
       
-        <title>Index - EGR 304 Zainan Zarif Data Sheet</title>
+        <title>Hardware V2.0 - EGR 304 Zainan Zarif Data Sheet</title>
       
     
     
@@ -83,7 +83,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#title-hardware-v20" class="md-skip">
+        <a href="#hardware-v20" class="md-skip">
           Skip to content
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              Hardware V2.0
             
           </span>
         </div>
@@ -849,6 +849,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -857,98 +859,20 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#title-hardware-v20" class="md-nav__link">
+  <a href="#original-electrical-schematic" class="md-nav__link">
     <span class="md-ellipsis">
-      title: Hardware V2.0
+      Original Electrical Schematic
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#hardware-v20" class="md-nav__link">
+  <a href="#original-manufactured-pcb" class="md-nav__link">
     <span class="md-ellipsis">
-      Hardware V2.0
+      Original Manufactured PCB
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Hardware V2.0">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
-    <span class="md-ellipsis">
-      Introduction
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#1-improved-garment-presence-detection" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. Improved Garment Presence Detection
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-improved-power-supply-and-voltage-regulation" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. Improved Power Supply and Voltage Regulation
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-improved-fuse-holder-integration-and-electrical-protection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. Improved Fuse Holder Integration and Electrical Protection
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-improved-subsystem-connections" class="md-nav__link">
-    <span class="md-ellipsis">
-      4. Improved Subsystem Connections
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#5-improved-pcb-silkscreen-and-component-identification" class="md-nav__link">
-    <span class="md-ellipsis">
-      5. Improved PCB Silkscreen and Component Identification
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#summary-of-proposed-hardware-improvements" class="md-nav__link">
-    <span class="md-ellipsis">
-      Summary of Proposed Hardware Improvements
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#conclusion" class="md-nav__link">
-    <span class="md-ellipsis">
-      Conclusion
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -975,12 +899,17 @@
   
 
 
-<hr />
-<h2 id="title-hardware-v20">title: Hardware V2.0</h2>
 <h1 id="hardware-v20">Hardware V2.0</h1>
-<h2 id="introduction">Introduction</h2>
 <p>The first version of my individual subsystem for Team 209's Automated Laundry Folding Device was designed to provide garment presence detection, analog signal conditioning, user control, LED status indication, and communication between subsystems. The hardware was designed using KiCad, manufactured as a two-layer PCB, and manually assembled and soldered.</p>
 <p>Throughout the design, manufacturing, assembly, and testing processes, I identified several areas where the hardware could be improved. If I were to develop a second version of my hardware, I would focus on improving garment detection reliability, electrical protection, subsystem connections, and ease of assembly.</p>
+<p>The following images show the original electrical schematic and manufactured PCB of my individual subsystem. These serve as the reference for the proposed hardware improvements discussed in Hardware V2.0.</p>
+<h3 id="original-electrical-schematic">Original Electrical Schematic</h3>
+<p><img alt="Hardware V1.0 Electrical Schematic" src="pictures/Zarif_EGR304_Subsystem1.svg" /></p>
+<p><strong>Figure 1:</strong> Original electrical schematic.</p>
+<h3 id="original-manufactured-pcb">Original Manufactured PCB</h3>
+<p><img alt="Hardware V1.0 Manufactured PCB" src="pictures/BeforeSolderF.jpg" /></p>
+<p><strong>Figure 2:</strong> Front view of the original manufactured PCB before component installation and soldering, providing a physical reference for the proposed improvements to component footprints, subsystem connectors, and silkscreen labeling.</p>
+<h1 id="hardware-updates">Hardware Updates</h1>
 <h2 id="1-improved-garment-presence-detection">1. Improved Garment Presence Detection</h2>
 <p>The current hardware design utilizes the PDV-P8103 photoresistor to detect the presence of clothing based on changes in light intensity. As shown in the original schematic, the photoresistor signal is processed through a voltage-divider circuit, operational amplifier, and filter before being transmitted to the analog input of the PIC18F57Q43 microcontroller.</p>
 <p>One limitation of this approach is its dependence on surrounding lighting conditions. Changes in ambient lighting, shadows, and garment placement could potentially result in incorrect garment detection.</p>
@@ -1013,7 +942,7 @@
 <p>During hardware assembly and subsystem integration, I found that these connections could become loose and that individual wires made the overall wiring arrangement less organized.</p>
 <p>For Hardware V2.0, I would replace the existing header connections with dedicated eight-pin ribbon cable connectors. I would preferably utilize polarized and locking connectors to ensure that the cables are securely attached and connected in the correct orientation.</p>
 <p>Using an eight-pin ribbon cable would allow multiple electrical connections to be grouped into a single organized cable instead of utilizing several individual wires.</p>
-<p>The proposed connector arrangement would provide the following benefits:</p>
+<p>The proposed connector arrangement would provide benefits like:</p>
 <ul>
 <li>More secure and reliable electrical connections.</li>
 <li>Improved organization of subsystem wiring.</li>
@@ -1022,82 +951,12 @@
 <li>Reduced possibility of incorrect pin connections.</li>
 <li>Improved accessibility during maintenance and troubleshooting.</li>
 </ul>
-<p>This modification would directly support Requirement 5.2 (Modular Components) and Requirement 5.4 (Component Accessibility).</p>
 <h2 id="5-improved-pcb-silkscreen-and-component-identification">5. Improved PCB Silkscreen and Component Identification</h2>
 <p>Another improvement I would implement in Hardware V2.0 is a more detailed and functional PCB silkscreen.</p>
 <p>In the current PCB design, several components and connectors are identified primarily by their schematic reference designators, such as J2 for the power input connector, U1 for the operational amplifier, and D1 for the LED.</p>
 <p>Although these reference designators are useful when working with the electrical schematic, they do not immediately communicate the function of each component to someone assembling or connecting the physical PCB.</p>
 <p>Similarly, the UART transmission and reception pins are not explicitly identified on the physical PCB. During wiring and subsystem integration, I have to refer back to the schematic or microcontroller pin configuration to confirm which pins correspond to TX, RX, and GND.</p>
-<p>For Hardware V2.0, I would include additional descriptive silkscreen labels alongside the standard component reference designators.</p>
-<table>
-<thead>
-<tr>
-<th><strong>Component or Connection</strong></th>
-<th><strong>Current Identification</strong></th>
-<th><strong>Proposed Silkscreen Label</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Power Input Connector</td>
-<td>J2</td>
-<td>9V DC INPUT</td>
-</tr>
-<tr>
-<td>Operational Amplifier</td>
-<td>U1</td>
-<td>MCP6004 / OP-AMP</td>
-</tr>
-<tr>
-<td>Status LED</td>
-<td>D1</td>
-<td>STATUS LED</td>
-</tr>
-<tr>
-<td>UART Transmission Pin</td>
-<td>Pin Header</td>
-<td>TX</td>
-</tr>
-<tr>
-<td>UART Reception Pin</td>
-<td>Pin Header</td>
-<td>RX</td>
-</tr>
-<tr>
-<td>Ground Connection</td>
-<td>Pin Header</td>
-<td>GND</td>
-</tr>
-<tr>
-<td>Regulated Power Connection</td>
-<td>Pin Header</td>
-<td>5V</td>
-</tr>
-<tr>
-<td>Start Pushbutton</td>
-<td>SW1 / SW2</td>
-<td>START</td>
-</tr>
-<tr>
-<td>Stop Pushbutton</td>
-<td>SW1 / SW2</td>
-<td>STOP</td>
-</tr>
-<tr>
-<td>Fuse Holder</td>
-<td>F1</td>
-<td>FUSE</td>
-</tr>
-<tr>
-<td>Garment Presence Sensor</td>
-<td>Component Reference</td>
-<td>GARMENT SENSOR</td>
-</tr>
-</tbody>
-</table>
-<p>I would retain the original reference designators where sufficient space is available while adding descriptive labels to improve component identification.</p>
-<p>These improvements would allow users and team members to identify components, power connections, and communication pins directly from the PCB without repeatedly referring to the schematic.</p>
-<p>A more informative silkscreen would simplify assembly, reduce wiring errors, improve maintenance accessibility, and make the hardware more intuitive for individuals who were not directly involved in its original design.</p>
+<p>For Hardware V2.0, I would include descriptive silkscreen labels for major components with their respective actual names rather than short, coded labels. These improvements would allow users, team members to identify components, power connections, and communication pins directly from the PCB without repeatedly referring to the schematic. A more informative silkscreen would simplify assembly, reduce wiring errors, improve maintenance accessibility, and make the hardware more intuitive for individuals who were not directly involved in its original design.</p>
 <h2 id="summary-of-proposed-hardware-improvements">Summary of Proposed Hardware Improvements</h2>
 <table>
 <thead>
