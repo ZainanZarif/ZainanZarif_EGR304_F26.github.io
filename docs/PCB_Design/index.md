@@ -44,6 +44,26 @@ The following image shows the completed PCB design in KiCad, including component
 
 **Figure 3:** Complete PCB layout showing the individual subsystem design.
 
+## Fabricated PCB Before Soldering
+
+After the PCB manufacturing process was completed, the bare PCB was prepared for component installation and soldering. The following images show the front and back sides of the manufactured PCB before any electronic components were mounted.
+
+### Front Side Before Soldering
+
+The front side of the manufactured PCB shows the component pads, mounting holes, silkscreen markings, and personalized ZZ initials before component installation.
+
+![Front PCB Before Soldering](https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/BeforeSolderF.jpg)
+
+**Figure 3A:** Front view of the manufactured PCB before component installation and soldering.
+
+### Back Side Before Soldering
+
+The back side of the manufactured PCB shows the copper routing, through-hole pads, and ground plane before the soldering process.
+
+![Back PCB Before Soldering](https://raw.githubusercontent.com/ZainanZarif/ZainanZarif_EGR304_F26.github.io/main/docs/PCB_Design/images/BeforeSolderB.jpg)
+
+**Figure 3B:** Back view of the manufactured PCB before soldering.
+
 ## Fabricated and Assembled PCB
 
 Following fabrication, the electronic components were mounted and soldered onto the physical PCB. The completed assembly includes the PIC18F57Q43 Curiosity Nano microcontroller, MCP6004 operational amplifier, voltage regulator, photoresistor, push buttons, status LED, fuse holder, and supporting passive components.
