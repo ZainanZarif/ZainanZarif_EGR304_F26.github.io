@@ -1,10 +1,6 @@
 
 ---
-title: Individual Block Diagram
-tags:
-- tag1
-- tag2
----
+
 
 ## Overview
 
