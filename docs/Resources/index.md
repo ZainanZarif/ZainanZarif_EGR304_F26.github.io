@@ -15,6 +15,17 @@ The microcontroller processes the conditioned analog signal through its analog-t
 
 This establishes communication between the garment detection and motor control subsystems, allowing the folding process to begin automatically based on sensor feedback.
 
-### Project Download
+## Subsystem Integration
 
-- [Download Final MPLAB X Project ZIP](Zarif_EGR304_Final_MPLABX.zip)
+The following image shows the physical connection between the individual subsystem boards for the Automated Laundry Folding Device.
+
+![Connected Subsystem Boards](files/SubsystemConnected.jpg)
+
+**Figure 1:** Physical integration of the individual subsystem boards for communication and coordinated operation.
+
+## Project Download
+
+The following ZIP file contains the final MPLAB X firmware project developed for my individual subsystem.
+
+- [Download Final MPLAB X Project ZIP](files/Zarif_EGR304_Final_MPLABX.zip)
+
