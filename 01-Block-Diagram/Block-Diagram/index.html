@@ -29,7 +29,7 @@
 
     
       
-        <title>Individual Block Diagram - EGR 304 Zainan Zarif Data Sheet</title>
+        <title>Block Diagram - EGR 304 Zainan Zarif Data Sheet</title>
       
     
     
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Individual Block Diagram
+              Block Diagram
             
           </span>
         </div>
@@ -484,7 +484,7 @@
           
   
   <span class="md-ellipsis">
-    Individual Block Diagram
+    Block Diagram
   </span>
   
 
@@ -495,7 +495,7 @@
         
   
   <span class="md-ellipsis">
-    Individual Block Diagram
+    Block Diagram
   </span>
   
 
@@ -527,6 +527,15 @@
   <a href="#block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contribution-to-team-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contribution to Team Product Requirements
     </span>
   </a>
   
@@ -876,6 +885,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#contribution-to-team-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contribution to Team Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -899,21 +917,74 @@
   
 
 
-  <h1>Individual Block Diagram</h1>
+  <h1>Block Diagram</h1>
 
+<hr />
+<p>title: Individual Block Diagram
+tags:
+- tag1
+- tag2</p>
+<hr />
 <h2 id="overview">Overview</h2>
 <p>This block diagram illustrates the electrical architecture of my subsystem for Team 209's Automated Laundry Folding Device. It shows how the PIC18F57Q43 Curiosity Nano interfaces with the photoresistor which acts as the garment presence sensor, amplifier &amp; appropriate filter, basic user control and debugging buttons, LED status indicator and power supply.</p>
 <h2 id="block-diagram">Block Diagram</h2>
-<p><img alt="Individual Block Diagram" src="images/Block%20Diagram%20Zainan3.drawio.png" /></p>
+<p><img alt="Individual Block Diagram" src="../images/Block%20Diagram%20Zainan22.drawio.png" /></p>
+<p><strong>Figure 1:</strong> Updated individual subsystem block diagram.</p>
+<h2 id="contribution-to-team-product-requirements">Contribution to Team Product Requirements</h2>
+<p>Each element of my subsystem contributes to meeting the overall functional, operational, and safety requirements of the Automated Laundry Folding Device.</p>
+<table>
+<thead>
+<tr>
+<th>Block Diagram Element</th>
+<th>Relevant Requirement</th>
+<th>Contribution to Product Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>2.1 - Automatic folding sequence</td>
+<td>Processes sensor readings and user inputs and communicates control signals to support the automated folding sequence.</td>
+</tr>
+<tr>
+<td>Photoresistor (Garment Presence Sensor)</td>
+<td>2.1 - Automatic folding sequence</td>
+<td>Detects the presence of a garment and provides feedback to the microcontroller to support the initiation of the folding process.</td>
+</tr>
+<tr>
+<td>Amplifier and Filter Circuit</td>
+<td>2.1 - Automatic folding sequence</td>
+<td>Conditions the photoresistor signal and reduces unwanted electrical noise to improve the reliability of garment detection.</td>
+</tr>
+<tr>
+<td>Start Button</td>
+<td>3.3 - Simple operation</td>
+<td>Allows the user to initiate the folding process through a simple button press, minimizing the number of required user inputs.</td>
+</tr>
+<tr>
+<td>Stop Button</td>
+<td>6.1 - Emergency stop</td>
+<td>Provides a user input intended to interrupt the folding sequence and stop powered movement through the subsystem's control logic.</td>
+</tr>
+<tr>
+<td>LED Status Indicator</td>
+<td>3.2 - Cycle status indication</td>
+<td>Provides visual feedback regarding the operating status of the subsystem and supports cycle status indication.</td>
+</tr>
+<tr>
+<td>Power Supply and Voltage Regulator</td>
+<td>2.1 - Automatic folding sequence</td>
+<td>Provides a stable regulated voltage to the electronic components, supporting reliable operation throughout the folding sequence.</td>
+</tr>
+</tbody>
+</table>
+<p>Together, these elements support automated operation, garment detection, simple user interaction, visual status indication, and safe interruption of the folding process.</p>
 
 
 
 
 
 
-
-  
-  
 
 
 
