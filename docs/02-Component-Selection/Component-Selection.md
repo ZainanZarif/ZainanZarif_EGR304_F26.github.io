@@ -67,6 +67,43 @@
 **Rationale:** The GlobTek adapter was selected because it provides a regulated 9 V output with a 1 A current capacity, which is sufficient for our subsystem based on the preliminary power budget. At $10.35, it is also the least expensive of the three options while offering more current capacity than the Triad adapter. Although the Bel adapter provides slightly more current, that additional capacity is unnecessary for our design. Its external wall-mounted construction also eliminates the need to build a separate AC-to-DC power supply.
 
 
+---
+
+## 5. Summary of Final Major Components
+
+The following table summarizes the final major electronic components selected for the individual subsystem of the Automated Laundry Folding Device.
+
+*Table 5: Final Major Component Selection*
+
+| **Component** | **Manufacturer** | **Selected Part Number / Model** | **Function** |
+| --- | --- | --- | --- |
+| Microcontroller | Microchip Technology | PIC18F57Q43 Curiosity Nano | Processes sensor readings, user inputs, and subsystem communication signals. |
+| Photoresistor (LDR) | Advanced Photonix | PDV-P8103 | Detects garment presence through changes in light intensity. |
+| Operational Amplifier | Microchip Technology | MCP6004-I/P | Conditions and filters the analog signal from the photoresistor. |
+| Voltage Regulator | STMicroelectronics | L7805ABV-DG | Converts the 9 V DC input into a regulated 5 V supply. |
+| Wall Power Adapter | GlobTek | WR9HD1000CCP-F(R6B) | Provides a 9 V DC, 1 A power supply to the subsystem. |
+
+These components were selected based on their functionality, compatibility, cost, availability, and suitability for the subsystem requirements. Minor supporting components, such as resistors, capacitors, and pushbuttons, are excluded from this summary.
+
+---
+
+## 6. Final MCC Configuration and Microcontroller Pinout
+
+The PIC18F57Q43 Curiosity Nano was configured using MPLAB Code Configurator (MCC). The configuration includes analog-to-digital conversion, digital inputs and outputs, and UART communication required for the operation of the individual subsystem.
+
+*Table 6: Final Microcontroller Pin Configuration*
+
+| **MCC Peripheral** | **Microcontroller Pin** | **Configuration** | **Function** |
+| --- | --- | --- | --- |
+| ADC | RA0 | Analog Input | Reads the conditioned analog voltage from the photoresistor circuit for garment presence detection. |
+| GPIO | RA1 | Digital Input | Receives the Start button input to initiate subsystem operation. |
+| GPIO | RB2 | Digital Input | Receives the Stop button input to interrupt subsystem operation. |
+| GPIO | RC4 | Digital Output | Controls the LED status indicator. |
+| UART1 TX | RF1 | Serial Transmission | Transmits communication and control signals to other subsystems. |
+| UART1 RX | RF0 | Serial Reception | Receives communication and control signals from other subsystems. |
+
+
+
 
 
 
