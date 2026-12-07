@@ -600,6 +600,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-summary-of-final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Summary of Final Major Components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-final-mcc-configuration-and-microcontroller-pinout" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Final MCC Configuration and Microcontroller Pinout
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -918,6 +936,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-summary-of-final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Summary of Final Major Components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-final-mcc-configuration-and-microcontroller-pinout" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Final MCC Configuration and Microcontroller Pinout
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1066,6 +1102,105 @@
 </table>
 <p><strong>Choice:</strong> Option 3 — GlobTek WR9HD1000CCP-F(R6B), 9 V DC Wall Power Adapter.</p>
 <p><strong>Rationale:</strong> The GlobTek adapter was selected because it provides a regulated 9 V output with a 1 A current capacity, which is sufficient for our subsystem based on the preliminary power budget. At $10.35, it is also the least expensive of the three options while offering more current capacity than the Triad adapter. Although the Bel adapter provides slightly more current, that additional capacity is unnecessary for our design. Its external wall-mounted construction also eliminates the need to build a separate AC-to-DC power supply.</p>
+<hr />
+<h2 id="5-summary-of-final-major-components">5. Summary of Final Major Components</h2>
+<p>The following table summarizes the final major electronic components selected for the individual subsystem of the Automated Laundry Folding Device.</p>
+<p><em>Table 5: Final Major Component Selection</em></p>
+<table>
+<thead>
+<tr>
+<th><strong>Component</strong></th>
+<th><strong>Manufacturer</strong></th>
+<th><strong>Selected Part Number / Model</strong></th>
+<th><strong>Function</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>Microchip Technology</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Processes sensor readings, user inputs, and subsystem communication signals.</td>
+</tr>
+<tr>
+<td>Photoresistor (LDR)</td>
+<td>Advanced Photonix</td>
+<td>PDV-P8103</td>
+<td>Detects garment presence through changes in light intensity.</td>
+</tr>
+<tr>
+<td>Operational Amplifier</td>
+<td>Microchip Technology</td>
+<td>MCP6004-I/P</td>
+<td>Conditions and filters the analog signal from the photoresistor.</td>
+</tr>
+<tr>
+<td>Voltage Regulator</td>
+<td>STMicroelectronics</td>
+<td>L7805ABV-DG</td>
+<td>Converts the 9 V DC input into a regulated 5 V supply.</td>
+</tr>
+<tr>
+<td>Wall Power Adapter</td>
+<td>GlobTek</td>
+<td>WR9HD1000CCP-F(R6B)</td>
+<td>Provides a 9 V DC, 1 A power supply to the subsystem.</td>
+</tr>
+</tbody>
+</table>
+<p>These components were selected based on their functionality, compatibility, cost, availability, and suitability for the subsystem requirements. Minor supporting components, such as resistors, capacitors, and pushbuttons, are excluded from this summary.</p>
+<hr />
+<h2 id="6-final-mcc-configuration-and-microcontroller-pinout">6. Final MCC Configuration and Microcontroller Pinout</h2>
+<p>The PIC18F57Q43 Curiosity Nano was configured using MPLAB Code Configurator (MCC). The configuration includes analog-to-digital conversion, digital inputs and outputs, and UART communication required for the operation of the individual subsystem.</p>
+<p><em>Table 6: Final Microcontroller Pin Configuration</em></p>
+<table>
+<thead>
+<tr>
+<th><strong>MCC Peripheral</strong></th>
+<th><strong>Microcontroller Pin</strong></th>
+<th><strong>Configuration</strong></th>
+<th><strong>Function</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADC</td>
+<td>RA0</td>
+<td>Analog Input</td>
+<td>Reads the conditioned analog voltage from the photoresistor circuit for garment presence detection.</td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td>RA1</td>
+<td>Digital Input</td>
+<td>Receives the Start button input to initiate subsystem operation.</td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td>RB2</td>
+<td>Digital Input</td>
+<td>Receives the Stop button input to interrupt subsystem operation.</td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td>RC4</td>
+<td>Digital Output</td>
+<td>Controls the LED status indicator.</td>
+</tr>
+<tr>
+<td>UART1 TX</td>
+<td>RF1</td>
+<td>Serial Transmission</td>
+<td>Transmits communication and control signals to other subsystems.</td>
+</tr>
+<tr>
+<td>UART1 RX</td>
+<td>RF0</td>
+<td>Serial Reception</td>
+<td>Receives communication and control signals from other subsystems.</td>
+</tr>
+</tbody>
+</table>
 
 
 
