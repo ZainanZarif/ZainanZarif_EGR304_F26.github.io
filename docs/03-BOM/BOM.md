@@ -1,12 +1,4 @@
-
----
-title: Bill of Materials
-tags:
-  - EGR 304
-  - Individual Subsystem
----
-
-## Overview
+### Overview
 
 This bill of materials lists the components for my EGR 304 individual subsystem, including power regulation, sensing, signal conditioning, control, interconnections, and debugging hardware. Quantities below are the component counts in the schematic; additional prototype and spare quantities are tracked in the purchasing spreadsheet.
 
@@ -20,7 +12,7 @@ This bill of materials lists the components for my EGR 304 individual subsystem,
 | Capacitor, 0.1 µF | 3 | $0.82 | $2.46 | TDK | FG26C0G1H104JNT00 | [DigiKey](https://www.digikey.com/en/products/detail/tdk/FG26C0G1H104JNT00/7326730) | [Datasheet](datasheets/leadmlcc_halogenfree_fg_en%20%281%29.pdf) | C2, C5, C4 |
 | Capacitor, 0.33uF | 1 | $0.37 | $0.37 | TDK | FA28X7R1H334KRU00 | [DigiKey](https://www.digikey.com/en/products/detail/tdk/FA28X7R1H334KRU00/7384656) | [Datasheet](datasheets/leadmlcc_halogenfree_fa_en.pdf) | C3 |
 | LED | 1 | $0.21 | $0.21 | Kingbright | WP7113ID | [DigiKey](https://www.digikey.com/en/products/detail/kingbright/WP7113ID/1747663) | [Datasheet](datasheets/WP7113ID.pdf) | D1 |
-| 200 mA fuse | 1 | $1.69 | $1.69 | Littelfuse Inc. | F1717-ND | [DigiKey](https://www.digikey.com/en/products/detail/littelfuse-inc/0217-200MXP/777529) | — | F1 |
+| 200 mA fuse | 1 | $1.69 | $1.69 | Littelfuse Inc. | F1717-ND | [DigiKey](https://www.digikey.com/en/products/detail/littelfuse-inc/0217-200MXP/777529) | [Datasheet](datasheets/Littelfuse-Fuse-218-Datasheet.pdf) | F1 |
 | Fuse Holder, 5 × 20 mm | 1 | $3.90 | $3.90 | SCHURTER Inc. | 0031.8360 | [DigiKey](https://www.digikey.com/en/products/detail/schurter-inc/0031-8360/640545) | [Datasheet](datasheets/typ_OGN.pdf) | F1 (Holder) |
 | 9V DC Wall Adapter | 1 | $10.35 | $10.35 | GlobTek, Inc. | WR9HD1000CCP-F(R6B) | [DigiKey](https://www.digikey.com/en/products/detail/globtek-inc/WR9HD1000CCP-F-R6B/8598259) | [Datasheet](datasheets/WR9HD1000CCP-F%28R6B%29%20Rev.E.pdf) | J1 |
 | Barrel Jack Switch | 1 | $0.83 | $0.83 | Same Sky (formerly CUI Devices) | PJ-102AH | [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/PJ-102AH/408448) | [Datasheet](datasheets/pj-102ah.pdf) | J2 |
