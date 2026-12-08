@@ -47,5 +47,6 @@ For more information about my individual work, you can explore the following sec
 
 - **[Hardware V2.0](https://zainanzarif.github.io/ZainanZarif_EGR304_F26.github.io/Hardware_V2.0/):** Discusses proposed improvements to my original hardware design, including garment detection, electrical protection, subsystem connections, and PCB silkscreen labeling, based on my experience during manufacturing, assembly, and testing.
 
+- **[Resources](https://zainanzarif.github.io/ZainanZarif_EGR304_F26.github.io/Resources/):** Provides the final microcontroller source code, complete MPLAB X project files, and documentation of subsystem integration and UART communication testing.
 
 To learn more about the overall project and our team's progress, visit the [Team 209 Project Website](https://asu-egr304-2026-f-209.github.io/ASU-EGR304-2026-F-209/).
