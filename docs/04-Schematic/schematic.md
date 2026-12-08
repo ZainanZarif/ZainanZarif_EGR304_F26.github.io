@@ -4,7 +4,7 @@ Individual Subsystem Schematic
 
 ## Overview
 
-![Subsystem Schematic](Pictures/Zarif_EGR304_Subsystem1.svg)
+![Subsystem Schematic](Pictures/Zarif_EGR304_Subsystem1.png)
 
 **Figure #1:** Complete individual subsystem schematic.
 
