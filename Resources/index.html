@@ -943,6 +943,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#microcontroller-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Microcontroller Source Code
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#subsystem-integration" class="md-nav__link">
     <span class="md-ellipsis">
       Subsystem Integration
@@ -991,6 +1000,196 @@
 <p>The primary function of the firmware is to detect garment presence and initiate the automated folding process. When a garment is placed over the photoresistor, it blocks the surrounding light, resulting in a change in the analog voltage received by the microcontroller.</p>
 <p>The microcontroller processes the conditioned analog signal through its analog-to-digital converter (ADC) to determine whether a garment is present. Once garment presence is detected, the microcontroller transmits a signal through UART communication to my teammate's motor control subsystem, instructing it to activate the motor and initiate the folding sequence.</p>
 <p>This establishes communication between the garment detection and motor control subsystems, allowing the folding process to begin automatically based on sensor feedback.</p>
+<h2 id="microcontroller-source-code">Microcontroller Source Code</h2>
+<p>The following source code was developed for the PIC18F57Q43 Curiosity Nano using MPLAB X IDE for communicating with teammate's board.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xc.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;mcc_generated_files/system/system.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;mcc_generated_files/uart/uart1.h&quot;</span>
+
+<span class="cm">/* ======================= SETTINGS YOU CAN CHANGE ======================= */</span>
+
+<span class="cm">/* Commands received from Board 1 (must match Board 1) */</span>
+<span class="cp">#define CMD_NEAR          &#39;N&#39;</span>
+<span class="cp">#define CMD_FAR           &#39;F&#39;</span>
+
+<span class="cm">/* Commands sent to Board 1 (must match Board 1) */</span>
+<span class="cp">#define CMD_DARK          &#39;1&#39;     </span><span class="cm">/* motor ON  */</span>
+<span class="cp">#define CMD_BRIGHT        &#39;0&#39;     </span><span class="cm">/* motor OFF */</span>
+
+<span class="cp">#define LIGHT_THRESHOLD   2048u</span>
+
+<span class="cm">/* 1 = the reading goes UP when the photoresistor is covered.</span>
+<span class="cm"> * 0 = the reading goes DOWN when covered.</span>
+<span class="cm"> */</span>
+<span class="cp">#define COVERED_READS_HIGHER  1</span>
+
+<span class="cp">#define LOOP_DELAY_MS     1u</span>
+<span class="cp">#define LIGHT_EVERY_MS    20u</span>
+<span class="cp">#define SEND_EVERY_MS     100u</span>
+<span class="cp">#define LINK_TIMEOUT_MS   500u</span>
+
+<span class="cm">/* ======================================================================= */</span>
+
+<span class="cp">#define IR_LED_ON()       (LATCbits.LATC4 = 1)</span>
+<span class="cp">#define IR_LED_OFF()      (LATCbits.LATC4 = 0)</span>
+<span class="cp">#define LIGHT_LED_ON()    (LATFbits.LATF3 = 0)</span>
+<span class="cp">#define LIGHT_LED_OFF()   (LATFbits.LATF3 = 1)</span>
+
+<span class="cm">/* Globals you can watch in MPLAB X */</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">bool</span><span class="w">     </span><span class="n">ir_object_near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">bool</span><span class="w">     </span><span class="n">is_dark</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">lightValue</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="cm">/* ----------------------------------------------------------------------- */</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">pins_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* RF1: UART1 RX, digital input */</span>
+<span class="w">    </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF1</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* RC4: IR indicator LED, output, off */</span>
+<span class="w">    </span><span class="n">LATCbits</span><span class="p">.</span><span class="n">LATC4</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ANSELCbits</span><span class="p">.</span><span class="n">ANSELC4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">TRISCbits</span><span class="p">.</span><span class="n">TRISC4</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* RF3: on-board LED0, output, off (high) */</span>
+<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF3</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* RA0: photoresistor, analog input */</span>
+<span class="w">    </span><span class="n">TRISAbits</span><span class="p">.</span><span class="n">TRISA0</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ANSELAbits</span><span class="p">.</span><span class="n">ANSELA0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">adc_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ADCON0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADCON1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADCON2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADCON3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADREF</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADPCH</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADPRE</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADCAP</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADACQH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADACQL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x20</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADCLK</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ADCON0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mb">0b10010100</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="nf">light_read</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ADCON0bits</span><span class="p">.</span><span class="n">ADGO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">ADCON0bits</span><span class="p">.</span><span class="n">ADGO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">((</span><span class="kt">uint16_t</span><span class="p">)</span><span class="n">ADRESH</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ADRESL</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cm">/* Send the light state to Board 1 */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">send_light_state</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">UART1_IsTxReady</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">UART1_Write</span><span class="p">(</span><span class="n">is_dark</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">CMD_DARK</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">CMD_BRIGHT</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/* Motor code goes in these later. */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ir_near</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">IR_LED_ON</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ir_object_near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* TODO motor_start() */</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ir_far</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">IR_LED_OFF</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ir_object_near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* TODO motor_stop() */</span>
+<span class="p">}</span>
+
+<span class="cm">/* ----------------------------------------------------------------------- */</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SYSTEM_Initialize</span><span class="p">();</span>
+<span class="w">    </span><span class="n">pins_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">adc_init</span><span class="p">();</span>
+
+<span class="w">    </span><span class="cm">/* Self-test: RC4 LED and LED0 blink 3 times */</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">IR_LED_ON</span><span class="p">();</span>
+<span class="w">        </span><span class="n">LIGHT_LED_ON</span><span class="p">();</span>
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">300</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">IR_LED_OFF</span><span class="p">();</span>
+<span class="w">        </span><span class="n">LIGHT_LED_OFF</span><span class="p">();</span>
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">300</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">ms_since_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LINK_TIMEOUT_MS</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">ms_since_light</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">ms_since_send</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* Board 1&#39;s IR sensor -&gt; RC4 LED */</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">UART1_IsRxReady</span><span class="p">())</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UART1_Read</span><span class="p">();</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CMD_NEAR</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">ms_since_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ir_object_near</span><span class="p">)</span><span class="w"> </span><span class="n">ir_near</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CMD_FAR</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">ms_since_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ir_object_near</span><span class="p">)</span><span class="w"> </span><span class="n">ir_far</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ms_since_command</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">LINK_TIMEOUT_MS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ms_since_command</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">LOOP_DELAY_MS</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ir_object_near</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ir_far</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="cm">/* Photoresistor -&gt; Board 1&#39;s RF2 LED */</span>
+<span class="w">        </span><span class="n">ms_since_light</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">LOOP_DELAY_MS</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ms_since_light</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">LIGHT_EVERY_MS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ms_since_light</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">lightValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">light_read</span><span class="p">();</span>
+
+<span class="cp">#if COVERED_READS_HIGHER</span>
+<span class="w">            </span><span class="kt">bool</span><span class="w"> </span><span class="n">dark_now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lightValue</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">LIGHT_THRESHOLD</span><span class="p">);</span>
+<span class="cp">#else</span>
+<span class="w">            </span><span class="kt">bool</span><span class="w"> </span><span class="n">dark_now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lightValue</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">LIGHT_THRESHOLD</span><span class="p">);</span>
+<span class="cp">#endif</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dark_now</span><span class="p">)</span><span class="w"> </span><span class="n">LIGHT_LED_ON</span><span class="p">();</span>
+<span class="w">            </span><span class="k">else</span><span class="w">          </span><span class="n">LIGHT_LED_OFF</span><span class="p">();</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dark_now</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">is_dark</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">is_dark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dark_now</span><span class="p">;</span>
+<span class="w">                </span><span class="n">send_light_state</span><span class="p">();</span>
+<span class="w">                </span><span class="n">ms_since_send</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">ms_since_send</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">LOOP_DELAY_MS</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ms_since_send</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">SEND_EVERY_MS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ms_since_send</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">send_light_state</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="n">LOOP_DELAY_MS</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 <h2 id="subsystem-integration">Subsystem Integration</h2>
 <p>The following image shows the physical connection between the individual subsystem boards for the Automated Laundry Folding Device.</p>
 <p><img alt="Connected Subsystem Boards" src="files/SubsystemConnected.jpg" /></p>
